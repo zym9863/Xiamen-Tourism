@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>厦门五一旅游攻略</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #ff9800;
+            --accent-color: #00bcd4;
+            --light-bg: #f8f9fa;
+            --dark-text: #333333;
+            --light-text: #666666;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            background-image: url('https://img.freepik.com/free-vector/white-abstract-background_23-2148810113.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--dark-text);
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            font-size: 2.2em;
+        }
+
+        h1:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+        }
+
+        h2 i {
+            margin-right: 10px;
+        }
+
+        .day-plan {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .day-plan:hover {
+            transform: translateY(-5px);
+        }
+
+        .tips {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        ul li i {
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: var(--primary-color);
+        }
+
+        .weather {
+            color: var(--light-text);
+            font-style: italic;
+            margin-left: 10px;
+            font-size: 0.85em;
+        }
+
+        .header-icon {
+            font-size: 1.8em;
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .nav-bar {
+            background-color: var(--primary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-links i {
+            margin-right: 5px;
+        }
+
+        .banner {
+            height: 300px;
+            background-image: url('https://img.freepik.com/free-photo/beautiful-tropical-beach-sea-ocean-with-coconut-palm-tree-sunrise-time_74190-7454.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+        }
+
+        .banner-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 100%;
+        }
+
+        .banner-title {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-subtitle {
+            font-size: 1.5em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                padding: 20px;
+                border-radius: 0;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .banner {
+                height: 200px;
+            }
+
+            .banner-title {
+                font-size: 2em;
+            }
+
+            .banner-subtitle {
+                font-size: 1.2em;
+            }
+
+            .day-plan, .tips {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i> 厦门旅游
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> 首页</a>
+                <a href="#itinerary"><i class="fas fa-map-marked-alt"></i> 行程</a>
+                <a href="#food"><i class="fas fa-utensils"></i> 美食</a>
+                <a href="#tips"><i class="fas fa-info-circle"></i> 攻略</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-content">
+            <h1 class="banner-title">探索厦门之美</h1>
+            <p class="banner-subtitle">五一假期完美攻略</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1><i class="fas fa-umbrella-beach header-icon"></i>厦门五一旅游攻略</h1>
+
+        <div id="itinerary"></div>
+        <div class="day-plan">
+            <h2><i class="fas fa-calendar-day"></i>第一天 <span class="weather"><i class="fas fa-cloud"></i>（阴天转多云）</span></h2>
+            <ul>
+                <li><i class="fas fa-temple"></i><strong>上午：</strong>游览南普陀寺（室内外结合，天气阴凉适合游览）</li>
+                <li><i class="fas fa-utensils"></i><strong>中午：</strong>在附近的厦门大学周边觅食，品尝当地特色小吃</li>
+                <li><i class="fas fa-umbrella-beach"></i><strong>下午：</strong>前往白城沙滩散步，欣赏海景</li>
+                <li><i class="fas fa-moon"></i><strong>晚上：</strong>到中山路步行街享受美食，体验厦门夜生活</li>
+            </ul>
+        </div>
+
+        <div class="day-plan">
+            <h2><i class="fas fa-calendar-day"></i>第二天 <span class="weather"><i class="fas fa-cloud"></i>（多云）</span></h2>
+            <ul>
+                <li><i class="fas fa-ship"></i><strong>上午：</strong>乘船前往鼓浪屿（建议早点出发避开人流）</li>
+                <li><i class="fas fa-fish"></i><strong>中午：</strong>在鼓浪屿品尝特色海鲜</li>
+                <li><i class="fas fa-mountain"></i><strong>下午：</strong>游览日光岩、钢琴码头等鼓浪屿经典景点</li>
+                <li><i class="fas fa-tree"></i><strong>傍晚：</strong>返回厦门本岛，可以到厦门园林植物园散步休息</li>
+            </ul>
+        </div>
+
+        <div class="day-plan">
+            <h2><i class="fas fa-calendar-day"></i>第三天 <span class="weather"><i class="fas fa-cloud-rain"></i>（多云转小雨）</span></h2>
+            <ul>
+                <li><i class="fas fa-landmark"></i><strong>上午：</strong>参观厦门市博物馆（室内，避雨）</li>
+                <li><i class="fas fa-shopping-bag"></i><strong>中午：</strong>在附近的商场用餐休息</li>
+                <li><i class="fas fa-leaf"></i><strong>下午：</strong>如果天气允许，可以去白鹭洲公园散步</li>
+                <li><i class="fas fa-star"></i><strong>晚上：</strong>建议去海湾公园看夜景，感受厦门的浪漫氛围</li>
+            </ul>
+        </div>
+
+        <div id="tips" class="tips">
+            <h2><i class="fas fa-info-circle"></i>出行建议</h2>
+            <ul>
+                <li><i class="fas fa-sun"></i>携带防晒用品和雨具，厦门天气多变</li>
+                <li><i class="fas fa-bus"></i>建议选择公共交通出行，厦门公交系统发达</li>
+                <li><i class="fas fa-clock"></i>避开景点高峰时段，建议错峰出行</li>
+                <li><i class="fas fa-shoe-prints"></i>准备舒适的步行鞋，很多景点都需要步行</li>
+                <li><i class="fas fa-hotel"></i>提前预订住宿，最好选择交通便利的区域（如思明区）</li>
+            </ul>
+        </div>
+
+        <div id="food" class="tips">
+            <h2><i class="fas fa-utensils"></i>美食推荐</h2>
+            <ul>
+                <li><i class="fas fa-bowl-food"></i>沙茶面</li>
+                <li><i class="fas fa-drumstick-bite"></i>土笋冻</li>
+                <li><i class="fas fa-egg"></i>海蛎煎</li>
+                <li><i class="fas fa-ice-cream"></i>烧仙草</li>
+                <li><i class="fas fa-soup"></i>鱼丸汤</li>
+                <li><i class="fas fa-fish"></i>各类海鲜</li>
+            </ul>
+        </div>
+
+        <div class="tips">
+            <h2><i class="fas fa-exclamation-circle"></i>温馨提示</h2>
+            <ul>
+                <li><i class="fas fa-ticket-alt"></i>五一期间人流量大，建议提前预订门票</li>
+                <li><i class="fas fa-ship"></i>鼓浪屿需要乘船，建议查看船班时刻表</li>
+                <li><i class="fas fa-tint"></i>注意防晒和补水，海边紫外线较强</li>
+                <li><i class="fas fa-coins"></i>准备零钱，方便乘坐公交和购买小吃</li>
+                <li><i class="fas fa-map-marked-alt"></i>建议下载地图APP，方便导航</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dashed var(--accent-color); color: var(--light-text);">
+            <p><i class="fas fa-map-marker-alt"></i> 厦门旅游攻略 | <i class="fas fa-calendar-alt"></i> 五一假期特别版</p>
+            <p style="font-size: 0.8em;">祝您旅途愉快！<i class="fas fa-heart" style="color: #ff6b6b;"></i></p>
+        </div>
+    </div>
+
+    <script>
+        // 交互效果增强
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为每个日程计划添加点击效果
+            const dayPlans = document.querySelectorAll('.day-plan');
+            dayPlans.forEach(plan => {
+                plan.addEventListener('click', function() {
+                    // 移除其他元素的活跃状态
+                    dayPlans.forEach(p => p.style.borderTop = '4px solid var(--primary-color)');
+                    // 设置当前元素的活跃状态
+                    this.style.borderTop = '4px solid var(--secondary-color)';
+
+                    // 添加轻微的放大效果
+                    this.style.transform = 'translateY(-5px) scale(1.01)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px)';
+                    }, 300);
+                });
+            });
+
+            // 平滑滚动效果
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // 为列表项添加悬停效果
+            const listItems = document.querySelectorAll('li');
+            listItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.paddingLeft = '35px';
+                    this.style.transition = 'padding-left 0.3s ease';
+                });
+
+                item.addEventListener('mouseleave', function() {
+                    this.style.paddingLeft = '30px';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
