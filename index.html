@@ -383,42 +383,127 @@
         @media (max-width: 768px) {
             body {
                 padding: 0;
+                font-size: 14px;
             }
 
             .container {
-                padding: 20px;
+                padding: 25px 20px;
                 border-radius: 0;
+                margin: 10px;
             }
 
             h1 {
-                font-size: 1.8em;
+                font-size: 2em;
+                margin-bottom: 25px;
+            }
+
+            h2 {
+                font-size: 1.4em;
+                margin-top: 25px;
+                margin-bottom: 15px;
             }
 
             .nav-container {
                 flex-direction: column;
-                gap: 10px;
+                gap: 15px;
+                padding: 15px;
             }
 
             .nav-links {
                 width: 100%;
                 justify-content: center;
                 flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-links a {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .banner {
+                height: 250px;
+                border-radius: 15px;
+                margin: 10px;
+            }
+
+            .banner-title {
+                font-size: 2.2em;
+                margin-bottom: 10px;
+            }
+
+            .banner-subtitle {
+                font-size: 1.3em;
+            }
+
+            .day-plan, .tips {
+                padding: 20px;
+                margin: 15px 0;
+                border-radius: 12px;
+            }
+
+            ul li {
+                padding: 10px 0;
+                padding-left: 35px;
+                font-size: 0.95em;
+            }
+
+            .weather {
+                font-size: 0.8em;
+                margin-left: 8px;
+                padding: 3px 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 5px;
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .weather {
+                margin-left: 0;
+                margin-top: 5px;
             }
 
             .banner {
                 height: 200px;
+                margin: 5px;
+                border-radius: 10px;
             }
 
             .banner-title {
-                font-size: 2em;
+                font-size: 1.8em;
             }
 
             .banner-subtitle {
-                font-size: 1.2em;
+                font-size: 1.1em;
+            }
+
+            .nav-links a {
+                padding: 8px 12px;
+                font-size: 0.85em;
             }
 
             .day-plan, .tips {
                 padding: 15px;
+                margin: 10px 0;
+            }
+
+            ul li {
+                padding-left: 30px;
+                font-size: 0.9em;
             }
         }
     </style>
